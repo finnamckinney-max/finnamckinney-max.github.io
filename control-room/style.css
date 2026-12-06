@@ -1,0 +1,21 @@
+/* Control room pages: Forge style, ice and ember (from the control room app) */
+:root{--e:255,20,40;--i:140,220,255;--bg:#0a0c0f;--panel:#11151a;--line:#212833;--fg:#E8EEF8;--fg2:#C5CFDC;--muted:#97A3B4;
+  --ember:rgb(var(--e));--ice:rgb(var(--i));--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--fg);font:16px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(1100px 420px at 50% -12%,rgba(var(--e),.16),transparent 70%),var(--bg);border-top:2px solid var(--ember);
+  box-shadow:inset 0 10px 24px -12px rgba(var(--e),.7)}
+main{max-width:860px;margin:0 auto;padding:56px 22px 80px}
+h1{font-family:var(--mono);font-weight:800;font-size:1.9rem;letter-spacing:.2em;color:var(--ember);margin:0 0 6px;
+  text-shadow:0 0 10px rgba(var(--e),.8),0 0 26px rgba(var(--e),.5)}
+.tag{font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:700;margin-bottom:30px}
+.lead{color:var(--fg2);font-size:1.05rem}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-left:2px solid rgba(var(--e),.7);padding:18px 24px 20px;margin:20px 0}
+h2{font-family:var(--mono);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ice);margin:0 0 10px}
+p,li{color:var(--fg2)}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.9em;color:var(--ice);background:rgba(var(--i),.08);border:1px solid rgba(var(--i),.3);padding:1px 6px}
+strong{color:var(--fg)}
+a{color:var(--ice)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}

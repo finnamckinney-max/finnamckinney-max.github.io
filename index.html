@@ -5,34 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Personal projects of Finn McKinney</title>
   <meta name="description" content="Private, single-person apps built and used by Finn McKinney, with the privacy policy of each.">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#1d1e20;--bg2:#26272a;--text:#e6e6e3;--muted:#9c9c97;--line:#3a3b3e}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    main{max-width:1180px;margin:0 auto;padding:64px 24px 80px}
+    .hub-h{font-size:1.9rem;font-weight:700;letter-spacing:.3em;margin:0 0 6px;color:var(--text)}
+    .hub-tag{color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;margin-bottom:24px}
+    .hub-lead{max-width:70ch;color:#cfcfcb;margin:0 0 40px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;align-items:stretch}
+    .p{position:relative;display:flex;flex-direction:column;padding:26px 28px 24px;min-height:300px}
+    .p h2{margin:0 0 4px}
+    .p h2 a{text-decoration:none;color:inherit}
+    .p .what{flex:1;margin:14px 0 20px}
+    .p .links{display:flex;gap:18px;font-size:.9rem}
+    footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+    /* ASGARD 2: deep navy haze, gold Cinzel, gold corner marks */
+    .a2{background:radial-gradient(500px 220px at 10% -10%,rgba(155,140,255,.22),transparent 70%),radial-gradient(500px 220px at 95% -10%,rgba(94,230,224,.14),transparent 70%),#050a17;
+      border:1px solid rgba(201,168,76,.32);border-top:2px solid #C9A84C;color:#E8EEF8;font-family:"IBM Plex Sans",system-ui,sans-serif}
+    .a2:before,.a2:after{content:"";position:absolute;width:14px;height:14px;border:0 solid #C9A84C}
+    .a2:before{top:-2px;left:-1px;border-width:2px 0 0 2px}
+    .a2:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+    .a2 .top{display:flex;align-items:center;gap:16px}
+    .a2 img{width:56px;height:56px}
+    .a2 h2{font-family:Cinzel,serif;font-weight:700;font-size:1.35rem;letter-spacing:.2em;
+      background:linear-gradient(90deg,#F2E6C4,#E6C470 45%,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .a2 .t{color:rgba(232,238,248,.62);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:600}
+    .a2 a{color:#E6C470}
+
+    /* Control room: Forge style, ice and ember */
+    .cr{background:#0a0c0f;border:1px solid rgba(255,20,40,.45);box-shadow:0 0 0 1px rgba(255,20,40,.08),0 0 28px rgba(255,20,40,.16),inset 0 1px 0 rgba(255,20,40,.25);
+      color:#E8EEF8;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+    .cr:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#FF1428;box-shadow:0 0 12px rgba(255,20,40,.8)}
+    .cr h2{font-family:"Cascadia Mono",Consolas,monospace;font-weight:800;font-size:1.3rem;letter-spacing:.2em;color:#FF1428;
+      text-shadow:0 0 10px rgba(255,20,40,.8),0 0 26px rgba(255,20,40,.45)}
+    .cr .t{font-family:"Cascadia Mono",Consolas,monospace;color:#97A3B4;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;font-weight:700}
+    .cr .what{color:#C5CFDC}
+    .cr .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:-6px;margin-bottom:18px}
+    .cr .chip{font-family:"Cascadia Mono",Consolas,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(140,220,255,.45);color:#8CDCFF;background:rgba(140,220,255,.08)}
+    .cr a{color:#8CDCFF}
+
+    /* ASGARD (v1): navy panels, gold, rounded, retired */
+    .a1{background:#121a30;border:1px solid #2a3350;border-radius:12px;color:#e7e9f0}
+    .a1 .top{display:flex;align-items:center;gap:16px}
+    .a1 img{width:56px;height:56px;opacity:.85}
+    .a1 h2{font-size:1.3rem;letter-spacing:.25em;color:#c9a84c;font-weight:700}
+    .a1 .t{color:#9aa3b8;text-transform:uppercase;letter-spacing:.15em;font-size:.7rem}
+    .a1 .what{color:#c4c9d6}
+    .a1 a{color:#c9a84c}
+  </style>
 </head>
 <body>
 <main>
-  <h1>PROJECTS</h1>
-  <div class="tag">Personal projects of Finn McKinney</div>
+  <h1 class="hub-h">PROJECTS</h1>
+  <div class="hub-tag">Personal projects of Finn McKinney</div>
 
-  <p>These are private apps that one person, their owner, builds and uses. None of them is offered to
-  the public, and none of them collects data from anyone else. Each project has its own page and its
-  own privacy policy.</p>
+  <p class="hub-lead">These are private apps that one person, their owner, builds and uses. None of them is
+  offered to the public, and none of them collects data from anyone else. Each project has its own page and
+  its own privacy policy.</p>
 
-  <section class="card">
-    <h2><a href="asgard2/">ASGARD 2</a></h2>
-    <p>Personal investment dashboard for the owner's own retirement account.</p>
-    <p><a href="asgard2/privacy.html">Privacy Policy</a></p>
-  </section>
+  <div class="grid">
+    <section class="p a2">
+      <div class="top">
+        <img src="asgard2/assets/asgard2-logo-512.png" alt="ASGARD 2 logo" width="56" height="56">
+        <div><h2><a href="asgard2/">ASGARD 2</a></h2><div class="t">Personal investment dashboard</div></div>
+      </div>
+      <p class="what">Investment dashboard for the owner's own retirement account: holdings, value over time,
+      contributions and returns.</p>
+      <div class="links"><a href="asgard2/">About</a><a href="asgard2/privacy.html">Privacy Policy</a></div>
+    </section>
 
-  <section class="card">
-    <h2><a href="control-room/">Control room</a></h2>
-    <p>Personal project dashboard: to-do lists, notes and a small calendar of planned work.</p>
-    <p><a href="control-room/privacy.html">Privacy Policy</a></p>
-  </section>
+    <section class="p a1">
+      <div class="top">
+        <img src="assets/asgard-logo-mountains-512.png" alt="ASGARD logo" width="56" height="56">
+        <div><h2><a href="asgard/">ASGARD</a></h2><div class="t">Retired November 24, 2026</div></div>
+      </div>
+      <p class="what">Personal finance dashboard for the owner's bank, card and retirement accounts.
+      Replaced by ASGARD 2.</p>
+      <div class="links"><a href="asgard/">About</a><a href="asgard/privacy.html">Privacy Policy</a></div>
+    </section>
 
-  <section class="card">
-    <h2><a href="asgard/">ASGARD</a></h2>
-    <p>Personal finance dashboard. Retired on November 24, 2026, and replaced by ASGARD 2.</p>
-    <p><a href="asgard/privacy.html">Privacy Policy</a></p>
-  </section>
+    <section class="p cr">
+      <h2><a href="control-room/">CONTROL ROOM</a></h2>
+      <div class="t">Personal project dashboard</div>
+      <p class="what">One screen for the owner's software projects: to-do lists, notes, pull requests,
+      running work sessions and a small calendar of planned work.</p>
+      <div class="chips"><span class="chip">Runs on one PC</span><span class="chip">Google Calendar</span></div>
+      <div class="links"><a href="control-room/">About</a><a href="control-room/privacy.html">Privacy Policy</a></div>
+    </section>
+  </div>
 
   <footer>Personal projects of Finn McKinney</footer>
 </main>
