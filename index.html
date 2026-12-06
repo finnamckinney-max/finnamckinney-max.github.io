@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Personal projects of Finn McKinney</title>
   <meta name="description" content="Private, single-person apps built and used by Finn McKinney, with the privacy policy of each.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/site-logo-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/site-logo-192.png">
+  <link rel="apple-touch-icon" href="assets/site-logo-180.png">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#1d1e20;--bg2:#26272a;--text:#e6e6e3;--muted:#9c9c97;--line:#3a3b3e}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
     main{max-width:1180px;margin:0 auto;padding:64px 24px 80px}
+    .hub-top{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+    .hub-top img{width:64px;height:64px;flex:none}
+    .hub-top .hub-tag{margin-bottom:0}
     .hub-h{font-size:1.9rem;font-weight:700;letter-spacing:.3em;margin:0 0 6px;color:var(--text)}
     .hub-tag{color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;margin-bottom:24px}
     .hub-lead{max-width:70ch;color:#cfcfcb;margin:0 0 40px}
@@ -63,8 +69,11 @@
 </head>
 <body>
 <main>
-  <h1 class="hub-h">PROJECTS</h1>
-  <div class="hub-tag">Personal projects of Finn McKinney</div>
+  <header class="hub-top">
+    <img src="assets/site-logo-192.png" alt="FM logo" width="64" height="64">
+    <div><h1 class="hub-h">PROJECTS</h1>
+    <div class="hub-tag">Personal projects of Finn McKinney</div></div>
+  </header>
 
   <p class="hub-lead">These are private apps that one person, their owner, builds and uses. None of them is
   offered to the public, and none of them collects data from anyone else. Each project has its own page and
